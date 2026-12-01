@@ -519,7 +519,7 @@ footer .fl { display: flex; flex-wrap: wrap; justify-content: space-between; ali
     </section>
 
     <section class="sec" id="butlleti">
-      <div class="sh"><p class="kicker">Bústia</p><h2 class="h2">Suggeriments <i>i idees</i></h2><p class="sub">Deixa una idea per a la festa o digues què saps fer i et ve de gust fer a la casa: punxar, cuinar, portar jocs, un altaveu, fer fotos... El nom és opcional.</p></div>
+      <div class="sh"><p class="kicker">Bústia</p><h2 class="h2">Suggeriments <i>i idees</i></h2><p class="sub">Deixa una idea per a la festa o digues què saps fer i et ve de gust fer a la casa: punxar, cuinar, portar jocs, un altaveu, fer fotos... Les propostes són anònimes.</p></div>
       <div class="mail">
         <form class="ticket mailform" id="ideaform" autocomplete="off">
           <div class="chips2" role="group" aria-label="Tipus de proposta">
@@ -529,8 +529,6 @@ footer .fl { display: flex; flex-wrap: wrap; justify-content: space-between; ali
           </div>
           <label for="idea-text">El teu missatge</label>
           <textarea id="idea-text" maxlength="400" rows="4" placeholder="Per exemple: sé punxar i porto el meu equip"></textarea>
-          <label for="idea-nom">El teu nom (opcional)</label>
-          <input id="idea-nom" type="text" maxlength="40" placeholder="Si ho deixes buit, serà anònim">
           <div class="mailrow"><span id="idea-count">0 / 400</span><button class="pill big" type="submit">Envia a la bústia</button></div>
           <p class="mailmsg" id="idea-msg" hidden></p>
         </form>
@@ -668,7 +666,7 @@ footer .fl { display: flex; flex-wrap: wrap; justify-content: space-between; ali
     if (mAdm) { localStorage.setItem("eq_admin", mAdm[1]); history.replaceState(null, "", location.pathname + location.search); }
     ideaState.admin = localStorage.getItem("eq_admin") || "";
   } catch (e) {}
-  var elIdeas = $("ideas"), elForm = $("ideaform"), elText = $("idea-text"), elNom = $("idea-nom"), elCount = $("idea-count"), elMsg = $("idea-msg");
+  var elIdeas = $("ideas"), elForm = $("ideaform"), elText = $("idea-text"), elCount = $("idea-count"), elMsg = $("idea-msg");
   function ago(t) {
     var s = Math.max(0, (Date.now() - t) / 1000);
     if (s < 60) return "ara mateix";
@@ -715,7 +713,7 @@ footer .fl { display: flex; flex-wrap: wrap; justify-content: space-between; ali
     var text = elText.value.trim();
     if (text.length < 3) { ideaMsg("Escriu una mica més, si us plau.", true); elText.focus(); return; }
     var btn = elForm.querySelector("button[type=submit]"); btn.disabled = true; ideaMsg("", false);
-    api("idea_nova", { p_dev: DEV, tipus: ideaState.tipus, text: text, nom: elNom.value.trim() })
+    api("idea_nova", { p_dev: DEV, tipus: ideaState.tipus, text: text, nom: "" })
       .then(function (r) {
         if (r && r.idea) ideaState.list.unshift(r.idea);
         renderIdeas(); elText.value = ""; elCount.textContent = "0 / 400";

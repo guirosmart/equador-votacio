@@ -124,7 +124,7 @@ module.exports = async (req, res) => {
     if (fn === "idea_nova") {
       const dev = String(body.p_dev || "");
       if (dev.length < 16 || dev.length > 80) { res.status(400).json({ error: "dispositiu no valid" }); return; }
-      const text = neteja(body.text, 400), nom = neteja(body.nom, 40), tipus = String(body.tipus || "");
+      const text = neteja(body.text, 400), nom = "", tipus = String(body.tipus || "");
       if (text.length < 3) { res.status(400).json({ error: "missatge massa curt" }); return; }
       if (!TIPUS.includes(tipus)) { res.status(400).json({ error: "tipus no valid" }); return; }
       const d12 = sha(dev).slice(0, 12);
