@@ -512,7 +512,7 @@ footer .fl { display: flex; flex-wrap: wrap; justify-content: space-between; ali
           <i class="slot"></i><i class="knob k1"></i><i class="knob k2"></i><i class="led"></i><span class="rpm">33 · 45</span>
         </div>
         <div>
-          <div class="plframe"><iframe title="Playlist del Pas d'Equador a Spotify" src="https://open.spotify.com/embed/playlist/4nFxaG4gqNTghZlPAsSg2P?utm_source=oembed" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
+          <div class="plframe"><iframe id="spoti" title="Playlist del Pas d'Equador a Spotify" src="https://open.spotify.com/embed/playlist/4nFxaG4gqNTghZlPAsSg2P?utm_source=oembed" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
           <div style="margin-top:18px"><a class="pill out" href="https://open.spotify.com/playlist/4nFxaG4gqNTghZlPAsSg2P?si=e4a49b261f694ea1&pt=f32b05405c19a3c872684d632df33b17" target="_blank" rel="noopener">Afegeix cançons a Spotify ↗</a></div>
         </div>
       </div>
@@ -602,6 +602,9 @@ footer .fl { display: flex; flex-wrap: wrap; justify-content: space-between; ali
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle("run", e.isIntersecting); }); }, { rootMargin: "80px" });
     Array.prototype.forEach.call(els, function (e) { io.observe(e); });
   })();
+
+  // Spotify: torna a demanar la playlist a cada visita perquè surtin les cançons noves
+  (function () { var f = document.getElementById("spoti"); if (f) f.src = f.src.split("&t=")[0] + "&t=" + Date.now(); })();
 
   // marquesina
   (function () {
